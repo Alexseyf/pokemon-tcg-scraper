@@ -173,7 +173,19 @@ def extrair_cartas_base(driver, url_arquetipo):
             carta["nome"] = nome_elemento.text
             
         # Busca na LigaPokemon
-            preco_brl = buscar_detalhes_ligapokemon(driver, carta["nome"], carta["numero"])
+            energias_basicas = [
+                "Grass Energy", "Fire Energy", "Water Energy", "Lightning Energy", 
+                "Psychic Energy", "Fighting Energy", "Darkness Energy", "Metal Energy", 
+                "Fairy Energy", "Basic Grass Energy", "Basic Fire Energy", "Basic Water Energy",
+                "Basic Lightning Energy", "Basic Psychic Energy", "Basic Fighting Energy",
+                "Basic Darkness Energy", "Basic Metal Energy", "Basic Fairy Energy"
+            ]
+            
+            if carta["nome"] in energias_basicas:
+                preco_brl = "Energia Básica (Ignorada)"
+            else:
+                preco_brl = buscar_detalhes_ligapokemon(driver, carta["nome"], carta["numero"])
+            
             carta["preco_brl"] = preco_brl
             
             if isinstance(preco_brl, float):
@@ -224,6 +236,7 @@ if __name__ == "__main__":
             
             print(f"\nValor Total Estimado do Deck em USD: ${valor_total_deck_usd:.2f}")
             print(f"Valor Total Estimado do Deck em BRL: R$ {valor_total_deck_brl:.2f}")
+            print("\n* Nota: As cartas de Energia Básica foram ignoradas da cotação BRL pois seus valores são irrelevantes na montagem do deck.")
         else:
             print("A execução foi interrompida pois não foi possível encontrar o deck inicial.")
             
