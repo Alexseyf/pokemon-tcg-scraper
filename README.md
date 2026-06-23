@@ -12,7 +12,7 @@ Para rodar este projeto localmente, você precisa ter instalado em sua máquina:
 - **Navegador Google Chrome** (utilizado pela automação web)
 - **uv** (gerenciador de dependências e ambientes virtuais em Python)
 
-*A principal dependência de código do projeto é a biblioteca `selenium`, já devidamente mapeada no arquivo `pyproject.toml`.*
+*As principais dependências de código do projeto são a biblioteca `selenium` e o `undetected-chromedriver` (junto com o `setuptools`), devidamente mapeadas no arquivo `pyproject.toml`. O uso do `undetected-chromedriver` é essencial para evitar bloqueios de segurança (como CAPTCHA do Cloudflare).*
 
 ## Instruções de Configuração
 
@@ -50,4 +50,5 @@ uv run src/scraper.py
 
 ## Informações Adicionais
 - **Velocidade de Execução**: O código atual está otimizado com a estratégia de carregamento `eager` no Selenium. Isso significa que ele ignora imagens pesadas e estilos das páginas acessadas, lendo somente o HTML, o que faz a raspagem de dados ser consideravelmente mais rápida.
+- **Bypass de CAPTCHA / Cloudflare**: O projeto utiliza a biblioteca `undetected-chromedriver` para instanciar o navegador. Isso disfarça a automação e evita que o processo trave em páginas de verificação "anti-bot" implementadas recentemente pelos portais acessados (como a Liga Pokémon).
 - **Bloqueios (Rate Limit)**: Caso você execute o script centenas de vezes em um curto período, o site Limitless TCG pode temporariamente bloquear seu acesso. Caso note que os links estão falhando, você pode reativar pequenos _delays_ (`time.sleep`) presentes, mas comentados, no código `src/scraper.py`.
