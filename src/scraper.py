@@ -1,19 +1,20 @@
 from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
+# from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
+import undetected_chromedriver as uc
 import time
 
 def inicializar_driver():
-    options = Options()
-    options.add_argument("--no-sandbox")
-    options.add_argument("--disable-dev-shm-usage")
+    options = uc.ChromeOptions()
+    # options.add_argument("--no-sandbox")
+    # options.add_argument("--disable-dev-shm-usage")
     options.page_load_strategy = 'eager'
     
     print("Iniciando o WebDriver...")
-    driver = webdriver.Chrome(options=options)
+    driver = uc.Chrome(options=options, version_main=148)
     driver.implicitly_wait(5) 
     return driver
 
@@ -207,6 +208,7 @@ def extrair_cartas_base(driver, url_arquetipo):
         return []
 
 if __name__ == "__main__":
+    tempo_inicio = time.perf_counter()
     driver = inicializar_driver()
     
     try:
@@ -243,3 +245,10 @@ if __name__ == "__main__":
     finally:
         print("\nEncerrando o driver...")
         driver.quit()
+
+        tempo_fim = time.perf_counter()
+        tempo_total = tempo_fim - tempo_inicio
+        
+        minutos = int(tempo_total // 60)
+        segundos = tempo_total % 60
+        print(f"\n⏱️ Tempo total de execução: {minutos}m {segundos:.2f}s")
