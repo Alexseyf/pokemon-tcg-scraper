@@ -6,4 +6,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "selenium>=4.44.0",
+    "setuptools>=82.0.1",
+    "undetected-chromedriver>=3.5.5",
 ]
