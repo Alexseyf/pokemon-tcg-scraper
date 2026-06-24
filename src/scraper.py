@@ -40,8 +40,11 @@ def buscar_detalhes_ligapokemon(driver, nome, numero):
     
     try:
         search_input = WebDriverWait(driver, 10).until(
-            EC.presence_of_element_located((By.ID, "mainsearch"))
+            EC.element_to_be_clickable((By.ID, "mainsearch"))
         )
+        time.sleep(1)
+        
+        search_input = driver.find_element(By.ID, "mainsearch")
         
         #(Limitless usa "Basic " pras energias, LigaPokemon não)
         nome_busca = nome.replace("Basic ", "") if nome.startswith("Basic ") else nome
@@ -50,6 +53,11 @@ def buscar_detalhes_ligapokemon(driver, nome, numero):
         termo_busca = f"{nome_busca} ({numero}"
         search_input.clear()
         search_input.send_keys(termo_busca)
+        
+        if search_input.get_attribute('value') != termo_busca:
+            time.sleep(1)
+            search_input.clear()
+            search_input.send_keys(termo_busca)
 
         xpath_item = f"//section[contains(@class, 'item') and .//*[contains(text(), '({numero}')]]"
         primeiro_resultado = WebDriverWait(driver, 5).until(
